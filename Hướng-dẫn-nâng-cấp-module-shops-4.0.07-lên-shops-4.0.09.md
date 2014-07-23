@@ -1,6 +1,6 @@
 **Bước 1. Backgoup code, CSDL của module shops**
 
-**Bước 2. Download shops 4.0.09, copy đè tất cả các file và thư mục lên hệ thống cũ.
+**Bước 2. Download shops 4.0.09, copy đè tất cả các file và thư mục lên hệ thống cũ.**
 
 **Bước 3. Nâng cấp giao diện**
 Nếu giao diện bạn đang dùng không phải là default hoặc modern, thực hiện tiếp hướng dẫn bên dưới.
@@ -844,7 +844,7 @@ Thay bằng
 <!-- END: wishlist -->
 ```
 
-**Bước 3. Nâng cấp cơ sở dữ liệu**
+**Bước 4. Nâng cấp cơ sở dữ liệu**
 - Tạo file update.php tại thư mục gốc (ngang hàng với mainfile.php) với nội dung sau:
 ```php
 <?php
