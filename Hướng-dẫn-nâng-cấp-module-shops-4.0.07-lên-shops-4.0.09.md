@@ -1,7 +1,12 @@
 **Bước 1. Backgoup code, CSDL của module shops**
-**Bước 2. Nâng cấp giao diện**
+
+**Bước 2. Download shops 4.0.09, copy đè tất cả các file và thư mục lên hệ thống cũ.
+
+**Bước 3. Nâng cấp giao diện**
+Nếu giao diện bạn đang dùng không phải là default hoặc modern, thực hiện tiếp hướng dẫn bên dưới.
 
 _**Copy themes/default/modules/shops/compare.tpl, themes/default/modules/shops/print_pro.tpl sang theme đang dùng với đường dẫn tương ứng (ghi đè)
+
 Copy themes/default/modules/shops/block.filter_product.tpl, themes/default/modules/shops/wishlist.tpl sang theme đang dùng với đường dẫn tương ứng**_
 
 _**Mở themes/ten-theme/modules/shops/block.cart.tpl**_
@@ -838,3 +843,138 @@ Thay bằng
 <a href="javascript:void(0)" title="{title_pro}" ><button type="button" onclick="wishlist({id}, this)" class="btn btn-primary btn-xs <!-- BEGIN: disabled -->disabled<!-- END: disabled -->">{LANG.wishlist}</button></a>
 <!-- END: wishlist -->
 ```
+
+**Bước 3. Nâng cấp cơ sở dữ liệu**
+- Tạo file update.php tại thư mục gốc (ngang hàng với mainfile.php) với nội dung sau:
+```php
+<?php
+
+/**
+ * @Project NUKEVIET 4.x
+ * @Author VINADES.,JSC (contact@vinades.vn)
+ * @Copyright (C) 2014 VINADES.,JSC. All rights reserved
+ * @License GNU/GPL version 2 or any later version
+ * @Createdate 31/05/2010, 00:36
+ */
+
+define( 'NV_SYSTEM', true );
+
+require str_replace( DIRECTORY_SEPARATOR, '/', dirname( __file__ ) ) . '/mainfile.php';
+$query = array();
+$data = array();
+try
+{
+	$data['active_guest_order'] = 0;
+	$data['active_guest_order'] = 1;
+	$data['active_wishlist'] = 1;
+	$data['tags_alias'] = 0;
+	$data['auto_tags'] = 1;
+	$data['tags_remind'] = 0;
+	
+	$result = $db->query( 'SELECT lang, setup FROM ' . $db_config['prefix'] . '_setup_language WHERE setup = 1' );
+	while( $row = $result->fetch( ) )
+	{
+		$result2 = $db->query( "SELECT title, module_data FROM " . $db_config['prefix'] . "_" . $row['lang'] . "_modules WHERE module_file='shops'" );
+		while( $row2 = $result2->fetch( ) )
+		{
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_catalogs DROP thumbnail";
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_catalogs ADD newday TINYINT(4) NOT NULL DEFAULT '3' AFTER numlinks";
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_catalogs ADD form VARCHAR(50) NOT NULL DEFAULT '' AFTER newday";
+			
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_group DROP thumbnail";
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_group DROP numlinks, DROP admins";
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_group ADD in_order TINYINT(2) NOT NULL DEFAULT '0' AFTER numpro";
+			
+			$query[] = "CREATE TABLE IF NOT EXISTS " . $db_config['prefix'] . "_" . $row2['module_data'] . "_items_group (
+			  pro_id int(11) unsigned NOT NULL default '0',
+			  group_id int(11) unsigned NOT NULL default '0',
+			  PRIMARY KEY (pro_id, group_id)
+			) ENGINE=MyISAM";
+			
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_rows DROP group_id, DROP source_id";
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_rows CHANGE product_price product_price FLOAT NOT NULL DEFAULT '0', CHANGE product_discounts discount_id SMALLINT(6) NOT NULL DEFAULT '0'";
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_rows ADD custom TEXT NOT NULL AFTER showprice";
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_rows DROP " . $row['lang'] . "_description, DROP " . $row['lang'] . "_keywords, DROP " . $row['lang'] . "_note, DROP " . $row['lang'] . "_address";
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_rows ADD " . $row['lang'] . "_custom TEXT NOT NULL AFTER " . $row['lang'] . "_promotional";
+			
+			$query[] = "DROP TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_sources";
+			
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_block_cat DROP thumbnail";
+			
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_orders ADD listgroup TEXT NOT NULL AFTER listprice";
+			
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_money_" . $row['lang'] . " ADD round VARCHAR(10) NOT NULL";
+			
+			$query[] = "CREATE TABLE IF NOT EXISTS " . $db_config['prefix'] . "_" . $row2['module_data'] . "_discounts (
+			  did smallint(6) NOT NULL AUTO_INCREMENT,
+			  title varchar(100) NOT NULL DEFAULT '',
+			  weight smallint(6) NOT NULL DEFAULT '0',
+			  add_time int(11) unsigned NOT NULL DEFAULT '0',
+			  edit_time int(11) unsigned NOT NULL DEFAULT '0',
+			  begin_time int(11) unsigned NOT NULL DEFAULT '0',
+			  end_time int(11) unsigned NOT NULL DEFAULT '0',
+			  config text NOT NULL,
+			  PRIMARY KEY (did),
+			  KEY begin_time (begin_time,end_time)
+			) ENGINE=MyISAM";
+			
+			$query[] = "CREATE TABLE IF NOT EXISTS " . $db_config['prefix'] . "_" . $row2['module_data'] . "_wishlist (
+			  wid smallint(6) NOT NULL AUTO_INCREMENT,
+			  user_id int(11) unsigned NOT NULL default '0',
+			  listid text DEFAULT '',
+			  PRIMARY KEY (wid)
+			) ENGINE=MyISAM";
+			
+			$query[] = "CREATE TABLE IF NOT EXISTS " . $db_config['prefix'] . "_" . $row2['module_data'] . "_tags (
+				 tid mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
+				 PRIMARY KEY (tid)
+				) ENGINE=MyISAM";
+			
+			$query[] = "CREATE TABLE IF NOT EXISTS " . $db_config['prefix'] . "_" . $row2['module_data'] . "_tags_id (
+				 id int(11) NOT NULL,
+				 tid mediumint(9) NOT NULL,
+				 UNIQUE KEY sid (id,tid)
+				) ENGINE=MyISAM";
+			
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_tags ADD " . $row['lang'] . "_numpro mediumint(8) NOT NULL DEFAULT '0',
+			 ADD " . $row['lang'] . "_alias varchar(255) NOT NULL DEFAULT '',
+			 ADD " . $row['lang'] . "_image varchar(255) DEFAULT '',
+			 ADD " . $row['lang'] . "_description text,
+			 ADD " . $row['lang'] . "_keywords varchar(255) DEFAULT '',
+			 ADD UNIQUE(" . $row['lang'] . "_alias)";
+			 
+			$query[] = "ALTER TABLE " . $db_config['prefix'] . "_" . $row2['module_data'] . "_tags_id ADD " . $row['lang'] . "_keyword varchar(65) NOT NULL";
+			
+			foreach( $data as $config_name => $config_value )
+			{
+				$query[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES('" . $row['lang'] . "', " . $db->quote( $row2['title'] ) . ", " . $db->quote( $config_name ) . ", " . $db->quote( $config_value ) . ")";
+			}
+			
+			try
+			{
+				$i = 0;
+				foreach( $query as $sql )
+				{
+					$db->query( $sql );
+					$i++;
+				}
+			}
+			catch( PDOException $e )
+			{
+				echo "Có lỗi xảy ra tại câu truy vấn:<br />" . $query[$i] . "<br />Chi tiết lỗi: " . $e->getMessage( ) . "<br />";
+				trigger_error( $e->getMessage( ) );
+			}
+		}
+	}
+
+	die( 'Thuc hien xong' );
+}
+catch( PDOException $e )
+{
+	die( $e->getMessage( ) );
+}
+```
+
+- Đăng nhập quản trị site, truy cập đường dẫn http://domain.com/update.php, với http://domain.com là tên miền của bạn.
+- Sau khi nhận được thông báo "Thực hiện xong", xóa file này ra khỏi hệ thống.
+- Nâng cấp thành công.
