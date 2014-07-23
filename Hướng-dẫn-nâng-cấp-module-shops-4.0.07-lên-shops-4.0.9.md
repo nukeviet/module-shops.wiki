@@ -1,7 +1,10 @@
-Bước 1. Backgoup code, CSDL của module shops
-Bước 2. Nâng cấp giao diện
+**Bước 1. Backgoup code, CSDL của module shops**
+**Bước 2. Nâng cấp giao diện**
 
-**Mở themes/ten-theme/modules/shops/block.cart.tpl**
+_**Copy themes/default/modules/shops/compare.tpl, themes/default/modules/shops/print_pro.tpl sang theme đang dùng với đường dẫn tương ứng (ghi đè)_
+_Copy themes/default/modules/shops/block.filter_product.tpl, themes/default/modules/shops/wishlist.tpl sang theme đang dùng với đường dẫn tương ứng**_
+
+_**Mở themes/ten-theme/modules/shops/block.cart.tpl**_
 
 Tìm
 ```html
@@ -17,7 +20,7 @@ Thêm lên trên
 <!-- END: wishlist -->	
 ```
 
-**Mở themes/ten-theme/modules/shops/block.search.tpl**
+_**Mở themes/ten-theme/modules/shops/block.search.tpl**_
 
 Tìm và xóa
 ```html
@@ -32,9 +35,7 @@ Tìm và xóa
 </div>
 ```
 
-**Copy themes/default/modules/shops/block.filter_product.tpl sang theme đang dùng với đường dẫn tương ứng**
-
-**Mở themes/ten-theme/modules/shops/cart.tpl**
+_**Mở themes/ten-theme/modules/shops/cart.tpl**_
 
 Tìm và xóa
 ```html
@@ -70,9 +71,7 @@ Thay bằng
 <td class="money text-right"><strong>{PRICE.sale_format} {PRICE.unit}</strong></td>
 ```
 
-**Copy themes/default/modules/shops/compare.tpl sang theme đang dùng với đường dẫn tương ứng (ghi đè)**
-
-**Mở themes/ten-theme/modules/shops/detail.tpl**
+_**Mở themes/ten-theme/modules/shops/detail.tpl**_
 
 Tìm 
 ```html
@@ -308,7 +307,7 @@ Thay bằng
 </div>
 ```
 
-**Mở themes/ten-theme/modules/shops/email_new_order.tpl**
+_**Mở themes/ten-theme/modules/shops/email_new_order.tpl**_
 
 Tìm
 ```html
@@ -322,7 +321,7 @@ Thay bằng
 <p>{LANG.order_email_review}</p>
 ```
 
-**Mở themes/ten-theme/modules/shops/main_procate.tpl**
+_**Mở themes/ten-theme/modules/shops/main_procate.tpl**_
 
 Tìm
 ```html
@@ -408,7 +407,7 @@ Thay bằng
 <!-- END: tooltip_js -->
 ```
 
-**Mở themes/ten-theme/modules/shops/main_product.tpl**
+_**Mở themes/ten-theme/modules/shops/main_product.tpl**_
 
 Tìm
 ```html
@@ -494,7 +493,7 @@ Thay bằng
 <!-- END: tooltip_js -->
 ```
 
-**Mở themes/ten-theme/modules/shops/order.tpl**
+_**Mở themes/ten-theme/modules/shops/order.tpl**_
 
 Tìm
 ```html
@@ -527,7 +526,7 @@ Thay bằng
 <td class="money" align="right"><strong>{PRICE.sale_format}</strong></td>
 ```
 
-**Mở themes/ten-theme/modules/shops/payment.tpl**
+_**Mở themes/ten-theme/modules/shops/payment.tpl**_
 
 Tìm
 ```html
@@ -564,9 +563,7 @@ Thay bằng
 </div>
 ```
 
-**Copy themes/default/modules/shops/print_pro.tpl sang theme đang dùng với đường dẫn tương ứng (ghi đè)**
-
-**Mở themes/ten-theme/modules/shops/search_all.tpl**
+_**Mở themes/ten-theme/modules/shops/search_all.tpl**_
 
 Tìm và xóa
 ```html
@@ -664,7 +661,7 @@ Thay bằng
 <!-- END: tooltip_js -->
 ```
 
-**Mở themes/ten-theme/modules/shops/view_gird.tpl**
+_**Mở themes/ten-theme/modules/shops/view_gird.tpl**_
 
 Tìm
 ```html
@@ -762,7 +759,7 @@ Thay bằng
 <!-- END: tooltip_js -->
 ```
 
-**Mở themes/ten-theme/modules/shops/view_list.tpl**
+_**Mở themes/ten-theme/modules/shops/view_list.tpl**_
 
 Tìm
 ```html
@@ -841,5 +838,3 @@ Thay bằng
 <a href="javascript:void(0)" title="{title_pro}" ><button type="button" onclick="wishlist({id}, this)" class="btn btn-primary btn-xs <!-- BEGIN: disabled -->disabled<!-- END: disabled -->">{LANG.wishlist}</button></a>
 <!-- END: wishlist -->
 ```
-
-**Copy themes/default/modules/shops/wishlist.tpl sang theme đang sử dụng với đường dẫn tương ứng.**
