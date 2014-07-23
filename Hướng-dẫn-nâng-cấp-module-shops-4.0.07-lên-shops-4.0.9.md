@@ -4,7 +4,9 @@ Bước 2. Nâng cấp giao diện
 **Mở themes/ten-theme/modules/shops/block.cart.tpl**
 
 Tìm
-`<!--  BEGIN: history -->`
+````html
+<!--  BEGIN: history -->
+````
 
 Thêm lên trên
 `<!-- BEGIN: wishlist -->`
