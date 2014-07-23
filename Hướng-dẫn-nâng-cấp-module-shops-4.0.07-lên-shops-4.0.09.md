@@ -2,8 +2,7 @@
 
 **Bước 2. Download shops 4.0.09, copy đè tất cả các file và thư mục lên hệ thống cũ.**
 
-**Bước 3. Nâng cấp giao diện**
-Nếu giao diện bạn đang dùng không phải là default hoặc modern, thực hiện tiếp hướng dẫn bên dưới.
+**Bước 3. Nâng cấp giao diện**: Nếu giao diện bạn đang dùng không phải là default hoặc modern, thực hiện tiếp hướng dẫn bên dưới.
 
 _**Copy themes/default/modules/shops/compare.tpl, themes/default/modules/shops/print_pro.tpl sang theme đang dùng với đường dẫn tương ứng (ghi đè)
 
