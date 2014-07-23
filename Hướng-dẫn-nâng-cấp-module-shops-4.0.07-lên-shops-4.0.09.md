@@ -950,22 +950,22 @@ try
 			{
 				$query[] = "INSERT INTO " . NV_CONFIG_GLOBALTABLE . " (lang, module, config_name, config_value) VALUES('" . $row['lang'] . "', " . $db->quote( $row2['title'] ) . ", " . $db->quote( $config_name ) . ", " . $db->quote( $config_value ) . ")";
 			}
-			
-			try
-			{
-				$i = 0;
-				foreach( $query as $sql )
-				{
-					$db->query( $sql );
-					$i++;
-				}
-			}
-			catch( PDOException $e )
-			{
-				echo "Có lỗi xảy ra tại câu truy vấn:<br />" . $query[$i] . "<br />Chi tiết lỗi: " . $e->getMessage( ) . "<br />";
-				trigger_error( $e->getMessage( ) );
-			}
 		}
+	}
+
+	try
+	{
+		$i = 0;
+		foreach( $query as $sql )
+		{
+			$db->query( $sql );
+			$i++;
+		}
+	}
+	catch( PDOException $e )
+	{
+		echo "Có lỗi xảy ra tại câu truy vấn:<br />" . $query[$i] . "<br />Chi tiết lỗi: " . $e->getMessage( ) . "<br />";
+		trigger_error( $e->getMessage( ) );
 	}
 
 	die( 'Thuc hien xong' );
