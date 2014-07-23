@@ -1,8 +1,8 @@
 **Bước 1. Backgoup code, CSDL của module shops**
 **Bước 2. Nâng cấp giao diện**
 
-_**Copy themes/default/modules/shops/compare.tpl, themes/default/modules/shops/print_pro.tpl sang theme đang dùng với đường dẫn tương ứng (ghi đè)_
-_Copy themes/default/modules/shops/block.filter_product.tpl, themes/default/modules/shops/wishlist.tpl sang theme đang dùng với đường dẫn tương ứng**_
+_**Copy themes/default/modules/shops/compare.tpl, themes/default/modules/shops/print_pro.tpl sang theme đang dùng với đường dẫn tương ứng (ghi đè)
+Copy themes/default/modules/shops/block.filter_product.tpl, themes/default/modules/shops/wishlist.tpl sang theme đang dùng với đường dẫn tương ứng**_
 
 _**Mở themes/ten-theme/modules/shops/block.cart.tpl**_
 
