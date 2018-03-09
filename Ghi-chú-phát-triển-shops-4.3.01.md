@@ -15,3 +15,7 @@ modules/shops/payment
 DROP TABLE nv4_shops_payment;
 ```
 
+# Điều chỉnh tài liệu:
+
+Sửa lại http://wiki.nukeviet.vn/nukeviet4:admin:shops:payport vì không còn cổng thanh toán nữa
+
