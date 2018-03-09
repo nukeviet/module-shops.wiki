@@ -8,3 +8,10 @@ modules/shops/language/.htaccess
 
 modules/shops/payment
 ```
+
+# Thay đổi CSDL
+
+```sql
+DROP TABLE nv4_shops_payment;
+```
+
