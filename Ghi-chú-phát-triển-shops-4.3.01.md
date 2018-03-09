@@ -1,5 +1,10 @@
 # Xóa các file và thư mục
 
 ```
+modules/shops/admin/.htaccess
+modules/shops/blocks/.htaccess
+modules/shops/funcs/.htaccess
+modules/shops/language/.htaccess
+
 modules/shops/payment
 ```
