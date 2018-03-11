@@ -9,6 +9,8 @@ modules/shops/language/.htaccess
 modules/shops/payment
 
 modules/shops/funcs/complete.php
+
+...
 ```
 
 Xóa CSDL trong modfuncs và blocks phần complete
