@@ -9,3 +9,11 @@ ALTER TABLE `nv4_shops_block_cat` ADD `vi_tag_description` MEDIUMTEXT NOT NULL A
 ```
 
 > Chú ý đa ngôn ngữ
+
+### Thêm CSDL bảng tag
+
+```sql
+ALTER TABLE `nv4_shops_tags_vi` ADD `bodytext` TEXT NOT NULL AFTER `description`;
+```
+
+> Chú ý đa ngôn ngữ
