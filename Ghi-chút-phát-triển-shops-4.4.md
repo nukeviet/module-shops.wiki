@@ -1,0 +1,11 @@
+> Shops 4.4 sẽ được thay đổi nhiều về mặt giao diện. Sau này các site sẽ cần làm lại giao diện
+
+### Thêm CSDL phần nhóm sản phẩm
+
+```sql
+ALTER TABLE `nv4_shops_block_cat` ADD `vi_bodytext` TEXT NOT NULL AFTER `vi_keywords`;
+ALTER TABLE `nv4_shops_block_cat` ADD `vi_tag_title` VARCHAR(255) NOT NULL DEFAULT '' AFTER `vi_bodytext`;
+ALTER TABLE `nv4_shops_block_cat` ADD `vi_tag_description` MEDIUMTEXT NOT NULL AFTER `vi_tag_title`;
+```
+
+> Chú ý đa ngôn ngữ
