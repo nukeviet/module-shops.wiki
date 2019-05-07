@@ -1,5 +1,11 @@
 > Shops 4.4 sẽ được thay đổi nhiều về mặt giao diện. Sau này các site sẽ cần làm lại giao diện
 
+### Cho phép chọn nhiều nhóm dữ liệu tùy biến của loại sản phẩm
+
+```sql
+ALTER TABLE `nv4_shops_catalogs` CHANGE `form` `form` VARCHAR(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '';
+```
+
 ### Cho phép sắp xếp các nhóm tùy biến dữ liệu
 
 ```sql
