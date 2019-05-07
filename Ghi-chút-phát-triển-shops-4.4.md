@@ -6,6 +6,9 @@
 ALTER TABLE `nv4_shops_template` ADD `weight` MEDIUMINT(8) UNSIGNED NOT NULL DEFAULT '1' AFTER `alias`;
 ```
 
+> Vào admin thay đổi thứ tự các nhóm tùy biến dữ liệu để fix lại thứ tự
+
+
 ### Thêm CSDL phần nhóm sản phẩm
 
 ```sql
