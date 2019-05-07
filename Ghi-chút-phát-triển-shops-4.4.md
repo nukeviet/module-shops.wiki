@@ -1,5 +1,11 @@
 > Shops 4.4 sẽ được thay đổi nhiều về mặt giao diện. Sau này các site sẽ cần làm lại giao diện
 
+### Cho phép sắp xếp các nhóm tùy biến dữ liệu
+
+```sql
+ALTER TABLE `nv4_shops_template` ADD `weight` MEDIUMINT(8) UNSIGNED NOT NULL DEFAULT '1' AFTER `alias`;
+```
+
 ### Thêm CSDL phần nhóm sản phẩm
 
 ```sql
