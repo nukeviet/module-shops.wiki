@@ -38,3 +38,6 @@ ALTER TABLE `nv4_shops_tags_vi` ADD `bodytext` TEXT NOT NULL AFTER `description`
 ```sql
 INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'shops', 'saleprice_active', '0');
 ```
+```sql
+ALTER TABLE `nv4_shops_rows` ADD `saleprice` DOUBLE UNSIGNED NOT NULL DEFAULT '0' AFTER `price_config`;
+```
