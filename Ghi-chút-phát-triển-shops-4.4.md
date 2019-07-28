@@ -32,3 +32,9 @@ ALTER TABLE `nv4_shops_tags_vi` ADD `bodytext` TEXT NOT NULL AFTER `description`
 ```
 
 > Chú ý đa ngôn ngữ
+
+### Thêm CSDL cấu hình giá niêm yết, giá bán
+
+```sql
+INSERT INTO `nv4_config` (`lang`, `module`, `config_name`, `config_value`) VALUES ('vi', 'shops', 'saleprice_active', '0');
+```
