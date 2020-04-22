@@ -1,4 +1,5 @@
 > Yêu cầu: NukeViet 4.3.08 trở lên.
+
 > Shops 4.4 sẽ được thay đổi nhiều về mặt giao diện. Sau này các site sẽ cần làm lại giao diện
 
 ### Cho phép chọn nhiều nhóm dữ liệu tùy biến của loại sản phẩm
